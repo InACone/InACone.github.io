@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ff4b22">
+  <meta name="description" content="InACone — скоро здесь появится кое-что интересное.">
+  <title>InACone — скоро</title>
+  <style>
+    :root {
+      --orange: #ff6a1a;
+      --hot: #ff3d2e;
+      --red: #d91e36;
+      --cream: #fff0d9;
+      --ink: #35100d;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--cream);
+      background: #fa4b22;
+      font-family: "Comic Sans MS", "Comic Sans", cursive;
+      overflow-x: hidden;
+    }
+    .topbar {
+      position: fixed;
+      z-index: 10;
+      inset: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 5vw, 72px);
+      border-bottom: 1px solid rgba(255,255,255,.2);
+      background: rgba(91, 13, 14, .18);
+      backdrop-filter: blur(14px);
+    }
+    .brand {
+      font-weight: 900;
+      font-size: 23px;
+      letter-spacing: -.07em;
+      color: #fff5e8;
+      text-decoration: none;
+    }
+    .brand span { color: #ffd078; }
+    .top-note { font-size: 13px; opacity: .9; }
+    .screen {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 110px 22px 70px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .screen-one {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(255,190,84,.8), transparent 25%),
+        radial-gradient(circle at 85% 78%, rgba(172,16,42,.8), transparent 32%),
+        linear-gradient(135deg, #ff7b18 0%, #ff4929 48%, #c91d35 100%);
+    }
+    .screen-one::before, .screen-one::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border: 2px solid rgba(255,239,213,.2);
+      border-radius: 50%;
+      width: min(65vw, 700px);
+      aspect-ratio: 1;
+      animation: rotate 28s linear infinite;
+    }
+    .screen-one::after {
+      width: min(48vw, 500px);
+      border-style: dashed;
+      animation-direction: reverse;
+      animation-duration: 36s;
+    }
+    .hero {
+      width: min(980px, 100%);
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 15px;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      background: rgba(100,10,20,.14);
+      font-size: 13px;
+      letter-spacing: .04em;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #ffe19a;
+      box-shadow: 0 0 14px #ffe19a;
+    }
+    h1 {
+      margin: 30px 0 18px;
+      font-size: clamp(76px, 17vw, 190px);
+      line-height: .9;
+      letter-spacing: -.09em;
+      font-weight: 900;
+      text-shadow: 0 9px 0 rgba(112,15,22,.12), 0 25px 55px rgba(100,10,20,.2);
+    }
+    .hero p {
+      max-width: 550px;
+      margin: 0 auto;
+      font-size: clamp(16px, 2.2vw, 21px);
+      line-height: 1.55;
+      color: #fff0dc;
+    }
+    .scroll-cue {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,245,232,.85);
+      animation: bob 1.8s ease-in-out infinite;
+    }
+    .arrow {
+      width: 22px; height: 22px;
+      border-right: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(45deg);
+    }
+    .screen-two {
+      min-height: 110svh;
+      background:
+        radial-gradient(circle at 75% 20%, rgba(255,151,55,.35), transparent 28%),
+        linear-gradient(145deg, #a9142e 0%, #e52d2c 46%, #ff671b 100%);
+    }
+    .second-content {
+      width: min(900px, 100%);
+      text-align: center;
+      padding: 70px 0;
+    }
+    .switch-stage {
+      position: relative;
+      min-height: clamp(120px, 20vw, 210px);
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+    }
+    .switch-text {
+      grid-area: 1 / 1;
+      font-size: clamp(54px, 12vw, 125px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: -.07em;
+      text-shadow: 0 8px 0 rgba(80,0,10,.13);
+      transition: opacity .42s ease, transform .65s cubic-bezier(.2,.8,.2,1), filter .5s ease;
+    }
+    .switch-text.out {
+      opacity: 0;
+      transform: translateY(-38px) scale(.92) rotate(-3deg);
+      filter: blur(9px);
+    }
+    .switch-text.in {
+      animation: arrive .85s cubic-bezier(.16,1,.3,1) both;
+    }
+    .second-content p {
+      max-width: 620px;
+      margin: 0 auto;
+      color: #ffe1d1;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.6;
+    }
+    .stamp {
+      display: inline-block;
+      margin-top: 38px;
+      padding: 13px 20px;
+      border: 2px solid rgba(255,239,213,.55);
+      border-radius: 14px;
+      color: #fff0d9;
+      transform: rotate(-3deg);
+      font-size: 14px;
+      background: rgba(80,0,10,.12);
+    }
+    .screen-three {
+      min-height: 75svh;
+      background: #ff8a24;
+      color: var(--ink);
+      padding-bottom: 110px;
+    }
+    .bottom-card {
+      width: min(820px, 100%);
+      padding: clamp(28px, 6vw, 62px);
+      border-radius: 30px;
+      background: var(--cream);
+      box-shadow: 0 22px 0 rgba(111,19,20,.12), 0 35px 80px rgba(91,13,14,.2);
+      transform: rotate(-1deg);
+    }
+    .bottom-card h2 {
+      margin: 0 0 15px;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: 1;
+      letter-spacing: -.07em;
+    }
+    .bottom-card p {
+      max-width: 570px;
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #6d2820;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 99px;
+      color: white;
+      background: linear-gradient(110deg, var(--hot), var(--red));
+      font-size: 13px;
+    }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 22px clamp(20px, 5vw, 72px);
+      color: #fff0d9;
+      background: #8e1428;
+      font-size: 12px;
+    }
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes bob { 0%,100% { translate: 0 0; } 50% { translate: 0 9px; } }
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(45px) scale(.88) rotate(3deg); filter: blur(10px); }
+      to { opacity: 1; transform: translateY(0) scale(1) rotate(0); filter: blur(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+    @media (max-width: 560px) {
+      .topbar { padding: 15px 18px; }
+      .top-note { font-size: 11px; }
+      .screen-one::before { width: 100vw; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">InA<span>C</span>one</a>
+    <div class="top-note">Небольшая заглушка · версия 0.1</div>
+  </header>
+
+  <main>
+    <section class="screen screen-one" id="top">
+      <div class="hero">
+        <div class="eyebrow"><span class="dot"></span> САЙТ В РАЗРАБОТКЕ</div>
+        <h1>текст</h1>
+        <p>Пока здесь только первая страница. Но это ненадолго — InACone готовит кое-что интересное.</p>
+      </div>
+      <div class="scroll-cue"><span>Листай вниз</span><span class="arrow"></span></div>
+    </section>
+
+    <section class="screen screen-two" id="next">
+      <div class="second-content">
+        <div class="eyebrow"><span class="dot"></span> ТЫ НАШЁЛ СЕКРЕТНЫЙ ЭКРАН</div>
+        <div class="switch-stage" aria-live="polite">
+          <div class="switch-text" id="changingText">текст</div>
+        </div>
+        <p>Один плавный переход — и надпись меняется. Это пока маленькая демонстрация того, что сайт умеет двигаться.</p>
+        <div class="stamp">ПРОДОЛЖЕНИЕ СЛЕДУЕТ ✦</div>
+      </div>
+    </section>
+
+    <section class="screen screen-three">
+      <div class="bottom-card">
+        <h2>А дальше — больше.</h2>
+        <p>Это временная страница InACone. Здесь позже появятся проекты, ссылки и всё самое интересное. Пока можно просто считать это началом.</p>
+        <div class="chips">
+          <span class="chip">InACone</span>
+          <span class="chip">В разработке</span>
+          <span class="chip">Скоро обновление</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 InACone</span>
+    <span>Сделано с огоньком 🔥</span>
+  </footer>
+
+  <script>
+    (() => {
+      const target = document.getElementById('next');
+      const text = document.getElementById('changingText');
+      let changed = false;
+      const observer = new IntersectionObserver((entries) => {
+        if (changed || !entries.some(entry => entry.isIntersecting)) return;
+        changed = true;
+        text.classList.add('out');
+        window.setTimeout(() => {
+          text.textContent = 'текст два';
+          text.classList.remove('out');
+          text.classList.add('in');
+        }, 650);
+        observer.disconnect();
+      }, { threshold: 0.35 });
+      observer.observe(target);
+    })();
+  </script>
+</body>
+</html>
